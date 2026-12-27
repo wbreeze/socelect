@@ -1,1 +1,1 @@
-//= require_tree ./parceled
+//= require parceled/main

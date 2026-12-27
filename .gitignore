@@ -8,6 +8,7 @@ node_modules/
 yarn-error.log
 dist
 .parcel-cache
+/app/assets/javascripts/parceled/
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
