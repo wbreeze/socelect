@@ -5,7 +5,7 @@ gem 'davenport'
 gem 'active_type'
 gem 'delayed_job_active_record'
 gem 'daemons'
-gem 'webpacker'
+gem 'sprockets-rails'
 
 gem 'bootsnap'
 gem 'bigdecimal'

@@ -5,31 +5,28 @@
   "browserslist": "> 0.2% or last 1 version and not dead",
   "repository": "git@github.com:wbreeze/socelect.git",
   "author": "Douglas Lovell <doug@wbreeze.com>",
-  "source": "src/index.js",
-  "main": "dist/main.js",
   "license": "GPL-3.0",
   "scripts": {
-    "init" : "[ -d dist ] || mkdir dist; [ -d app/assets/javascripts/parceled ] || mkdir app/assets/javascripts/parceled",
-    "clean": "npm run init && rm -rf dist/ app/assets/javascripts/parceled/",
-    "build": "npm run clean && NODE_ENV='production' parcel build src/index.js --no-source-maps --no-content-hash && cp dist/main.js app/assets/javascripts/parceled/",
-    "serve": "parcel serve src/index.html",
-    "watch": "npm run clean && parcel watch src/index.js"
+    "build": "webpack --mode production",
+    "serve": "webpack serve --mode development",
+    "watch": "webpack --mode development --watch"
   },
   "dependencies": {
     "core-js": "^3",
     "poui": "^1.0.4",
     "prop-types": "^15.7.2",
-    "@swc/helpers": "^0.4.14",
     "react": "^16.8.6",
     "react-dom": "^16.8.6",
     "react-simple-timefield": "^2.0.3"
   },
   "devDependencies": {
-    "parcel": "^2.8.1",
-    "process": "^0.11.10"
-  },
-  "resolutions": {
-    "node-forge": "^0.10.0",
-    "is-svg": "~> 4.2.2"
+    "@babel/core": "^7.28.0",
+    "@babel/preset-env": "^7.28.0",
+    "@babel/preset-react": "^7.27.0",
+    "babel-loader": "^10.0.0",
+    "minimizer-webpack-plugin": "^5.16.2",
+    "webpack": "^5.105.0",
+    "webpack-cli": "^7.0.0",
+    "webpack-dev-server": "^6.0.0"
   }
 }

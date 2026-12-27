@@ -11,6 +11,12 @@ class CreateQuestionsTest < ApplicationSystemTestCase
     button = find(:xpath, @create_question_xpath)
   end
 
+  test "the JavaScript bundle mounts both time fields" do
+    visit new_choice_path
+    assert_field "choice_opening_time", type: "tel"
+    assert_field "choice_deadline_time", type: "tel"
+  end
+
   test "create a question" do
     title = Faker::Book.title
     description = Faker::Quote.yoda
