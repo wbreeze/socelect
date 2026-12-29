@@ -22,6 +22,7 @@
 </p>
 
 <% if deadline <= now || @choice.intermediate %>
+  <p><%= pluralize(@choice.preferences.count, "response") %></p>
   <div
     data-parto-display=<%= @parto %>
     data-parto-items="<%= @choice.parto_items_encoding %>"
