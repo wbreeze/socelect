@@ -4,6 +4,7 @@ class ChoicesControllerTest < ActionController::TestCase
   test "should get new" do
     get :new
     assert_response :success
+    assert_select 'head > title', 'Choice'
   end
 
   test "should create choice" do
@@ -15,7 +16,7 @@ class ChoicesControllerTest < ActionController::TestCase
   end
 
   test "should show choice only by read token" do
-    choice = create_full_choice
+    choice = create_full_choice(title: 'Bus & Rail <Express>')
     choice.save!
     get :show, params: { id: choice.id }
     assert_response :not_found
@@ -23,6 +24,7 @@ class ChoicesControllerTest < ActionController::TestCase
     assert_response :not_found
     get :show, params: { id: choice.read_token }
     assert_response :success
+    assert_select 'head > title', "Choice: #{choice.title}"
     get :show, params: { id: choice.edit_token }
     assert_response :not_found
   end
@@ -38,6 +40,7 @@ class ChoicesControllerTest < ActionController::TestCase
     assert_response :not_found
     get :edit, params: { id: choice.edit_token }
     assert_response :success
+    assert_select 'head > title', "Edit: #{choice.title}"
   end
 
   test "should accept valid edit token on update choice" do
@@ -80,6 +83,7 @@ class ChoicesControllerTest < ActionController::TestCase
     assert_response :not_found
     get :result, params: { id: choice.read_token }
     assert_response :success
+    assert_select 'head > title', "Results: #{choice.title}"
     get :result, params: { id: choice.edit_token }
     assert_response :not_found
   end
@@ -95,5 +99,6 @@ class ChoicesControllerTest < ActionController::TestCase
     assert_response :not_found
     get :wrap, params: { id: choice.edit_token }
     assert_response :success
+    assert_select 'head > title', "Links: #{choice.title}"
   end
 end
