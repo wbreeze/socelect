@@ -14,6 +14,7 @@ class PreferencesControllerTest < ActionDispatch::IntegrationTest
     assert_response :redirect
     follow_redirect!
     assert_response :success
+    assert_select 'head > title', "Preference: #{@choice.title}"
   end
 
   test 'posts partial ordering' do
